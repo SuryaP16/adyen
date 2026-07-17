@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>adyen — Global Fintech Encyclopedia Entry</title>
+<meta name="description" content="Adyen: the friction it solved, the founders who built it, its business model, its scale, and where it stands today.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2300112C'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='30' fill='%230ABF53' text-anchor='middle'%3Ea%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Unifying rail: fragmented dashes converge into one solid line as you scroll -->
+<div class="rail" aria-hidden="true">
+  <svg class="rail__svg" viewBox="0 0 2 100" preserveAspectRatio="none">
+    <line x1="1" y1="0" x2="1" y2="100" class="rail__track"/>
+    <line x1="1" y1="0" x2="1" y2="100" class="rail__fill" id="railFill"/>
+  </svg>
+  <div class="rail__nodes" id="railNodes">
+    <button class="rail__node" data-target="hero" aria-label="Top"><i></i></button>
+    <button class="rail__node" data-target="friction" aria-label="01 The Friction"><i></i><span>01</span></button>
+    <button class="rail__node" data-target="founders" aria-label="02 The Founders"><i></i><span>02</span></button>
+    <button class="rail__node" data-target="model" aria-label="03 The Business Model"><i></i><span>03</span></button>
+    <button class="rail__node" data-target="scale" aria-label="04 Geography and Scale"><i></i><span>04</span></button>
+    <button class="rail__node" data-target="status" aria-label="05 Status Today"><i></i><span>05</span></button>
+    <button class="rail__node" data-target="quiz" aria-label="06 Quick Check"><i></i><span>06</span></button>
+  </div>
+</div>
+
+<!-- Mobile progress bar (phone-first viewing for the QR demo) -->
+<div class="mbar" aria-hidden="true"><div class="mbar__fill" id="mbarFill"></div></div>
+
+<header class="topbar">
+  <a href="#hero" class="wordmark" aria-label="adyen — back to top">
+    <span class="wordmark__cut" aria-hidden="true"></span>adyen<span class="wordmark__dot">.</span>
+  </a>
+  <button class="menu-btn" id="menuBtn" aria-label="Open section menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="topnav" id="topnav">
+    <a href="#friction" data-close>01 · Friction</a>
+    <a href="#founders" data-close>02 · Founders</a>
+    <a href="#model" data-close>03 · Model</a>
+    <a href="#scale" data-close>04 · Scale</a>
+    <a href="#status" data-close>05 · Status</a>
+    <a href="#quiz" data-close>06 · Quiz</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="section hero" id="hero">
+    <p class="eyebrow">Global Fintech Encyclopedia · Entry No. 001</p>
+    <h1 class="hero__title">One platform.<br>Every rail, <span class="hl">unified.</span></h1>
+    <p class="hero__lede">Adyen is the payments infrastructure quietly running the checkout behind Uber rides, Netflix subscriptions, and Starbucks orders — built by two founders who got tired of stitching payments together bank by bank, country by country.</p>
+
+    <div class="hero__rail-viz" id="heroViz" aria-hidden="true">
+      <svg viewBox="0 0 640 120" class="fragviz">
+        <g class="fragviz__shards">
+          <line x1="20" y1="30" x2="70" y2="30"/>
+          <line x1="90" y1="30" x2="130" y2="30"/>
+          <line x1="20" y1="60" x2="55" y2="60"/>
+          <line x1="75" y1="60" x2="120" y2="60"/>
+          <line x1="140" y1="60" x2="160" y2="60"/>
+          <line x1="20" y1="90" x2="80" y2="90"/>
+          <line x1="100" y1="90" x2="145" y2="90"/>
+        </g>
+        <path class="fragviz__unified" d="M 200 60 L 620 60"/>
+        <circle class="fragviz__node" cx="620" cy="60" r="6"/>
+      </svg>
+      <div class="fragviz__labels">
+        <span>local banks</span><span>gateways</span><span>schemes</span><span class="fragviz__arrow">→</span><span class="fragviz__one">one platform</span>
+      </div>
+    </div>
+
+    <div class="hero__stats">
+      <div class="stat"><span class="stat__num" data-count="1394">0</span><span class="stat__suffix">B</span><span class="stat__label">€ processed, FY2025</span></div>
+      <div class="stat"><span class="stat__num" data-count="2364">0</span><span class="stat__suffix">M</span><span class="stat__label">€ net revenue, FY2025</span></div>
+      <div class="stat"><span class="stat__num" data-count="27">0</span><span class="stat__suffix">+</span><span class="stat__label">countries with offices</span></div>
+      <div class="stat"><span class="stat__num" data-count="2006">0</span><span class="stat__suffix"></span><span class="stat__label">founded, Amsterdam</span></div>
+    </div>
+    <p class="hero__scroll">scroll — five questions, in order ↓</p>
+  </section>
+
+  <!-- 01 FRICTION -->
+  <section class="section" id="friction" data-idx="01">
+    <div class="section__head">
+      <span class="section__num">01</span>
+      <h2>The Friction</h2>
+      <p class="section__kicker">What problem existed before Adyen — and who felt it most?</p>
+    </div>
+    <div class="section__body">
+      <p>Before Adyen, a merchant selling in ten countries needed something close to ten different payment stacks. Each market had its own <button class="gterm" data-term="acquirer">acquiring bank<span class="gterm__mark">?</span></button>, its own local <button class="gterm" data-term="gateway">payment gateway<span class="gterm__mark">?</span></button>, its own dominant payment methods — iDEAL in the Netherlands, Alipay in China, boleto in Brazil, a card network everywhere but each with its own rules — and its own fraud engine. None of it talked to the others.</p>
+      <p>That meant a separate contract, integration, and settlement cycle for every new country a business wanted to enter. Finance teams reconciled the same customer's online order and in-store return across systems that had never seen each other. Checkout looked different market to market, decline rates crept up on cross-border cards, and every new region added months of engineering before a single payment could clear.</p>
+      <p class="section__punch">This friction wasn't felt by small shops — it was felt hardest by merchants trying to scale globally and fast: marketplaces, subscription services, and on-demand platforms that needed to accept dozens of local payment methods across dozens of countries at once, but kept hitting a wall built from other people's outdated infrastructure.</p>
+    </div>
+  </section>
+
+  <!-- 02 FOUNDERS -->
+  <section class="section" id="founders" data-idx="02">
+    <div class="section__head">
+      <span class="section__num">02</span>
+      <h2>The Founders</h2>
+      <p class="section__kicker">Who built it, and what was their personal stake in the problem?</p>
+    </div>
+    <div class="section__body">
+      <p><strong>Pieter van der Does</strong> and <strong>Arnout Schuijff</strong> founded Adyen in Amsterdam in 2006. They weren't newcomers studying the payments problem from outside — they had already lived it. Both had been part of an earlier payments company, <strong>Bibit Global Payment Services</strong>, which was sold to the Royal Bank of Scotland in 2004. Van der Does worked the commercial side; Schuijff focused on systems architecture.</p>
+      <p>Watching Bibit's clean, purpose-built technology get absorbed into RBS's older, patched-together banking infrastructure showed them exactly the fragmentation they'd eventually build Adyen to eliminate. Rather than stay and fix someone else's legacy stack, they walked away and rebuilt from zero.</p>
+      <p class="section__punch">That decision is baked into the company's name. <strong>"Adyen"</strong> comes from Sranan Tongo, a creole language spoken in Suriname, and means <em>"start again."</em> It's not a marketing slogan — it was literally their founding decision: rebuild the gateway, the risk engine, and the acquiring bank itself as one unified platform, instead of three vendors bolted together. Adyen ran lean and largely funded itself through revenue in its early years, reaching profitability by 2011 — the same year growth investor Index Ventures came in to back its global expansion.</p>
+
+      <div class="timeline" id="timeline">
+        <p class="timeline__hint">The full arc — tap any year to expand ↓</p>
+        <ul class="timeline__list">
+          <li class="timeline__item">
+            <button class="timeline__head" aria-expanded="false">
+              <span class="timeline__year">2004</span><span class="timeline__title">Bibit sold to RBS</span><span class="timeline__chevron">+</span>
+            </button>
+            <div class="timeline__panel"><p>Van der Does and Schuijff's earlier company, Bibit Global Payment Services, is acquired by the Royal Bank of Scotland — a lucrative exit that also exposes the founders to how clumsily a fragmented banking giant absorbs a clean payments codebase.</p></div>
+          </li>
+          <li class="timeline__item">
+            <button class="timeline__head" aria-expanded="false">
+              <span class="timeline__year">2006</span><span class="timeline__title">Adyen founded</span><span class="timeline__chevron">+</span>
+            </button>
+            <div class="timeline__panel"><p>Van der Does and Schuijff found Adyen in Amsterdam, determined to build gateway, risk management, and acquiring as one single platform from day one — "start again," literally.</p></div>
+          </li>
+          <li class="timeline__item">
+            <button class="timeline__head" aria-expanded="false">
+              <span class="timeline__year">2009</span><span class="timeline__title">Own acquiring platform</span><span class="timeline__chevron">+</span>
+            </button>
+            <div class="timeline__panel"><p>Adyen builds out its own global processing platform rather than routing purely through third-party acquirers, an early step toward the "full-stack" model that later defines it.</p></div>
+          </li>
+          <li class="timeline__item">
+            <button class="timeline__head" aria-expanded="false">
+              <span class="timeline__year">2011</span><span class="timeline__title">Profitable, and funded</span><span class="timeline__chevron">+</span>
+            </button>
+            <div class="timeline__panel"><p>Adyen reaches profitability while already self-funded and operating across four continents. Index Ventures invests this year — not because Adyen needed the cash, but to back its next stage of global growth.</p></div>
+          </li>
+          <li class="timeline__item">
+            <button class="timeline__head" aria-expanded="false">
+              <span class="timeline__year">2017</span><span class="timeline__title">Banking license &amp; Platforms</span><span class="timeline__chevron">+</span>
+            </button>
+            <div class="timeline__panel"><p>Adyen secures a European banking license, formally becoming an acquiring bank in its own right, and launches Adyen for Platforms — letting marketplaces route payouts to their own sellers and drivers through Adyen.</p></div>
+          </li>
+          <li class="timeline__item">
+            <button class="timeline__head" aria-expanded="false">
+              <span class="timeline__year">2018</span><span class="timeline__title">IPO on Euronext</span><span class="timeline__chevron">+</span>
+            </button>
+            <div class="timeline__panel"><p>Adyen lists on Euronext Amsterdam (ticker ADYEN) in June 2018, opening around a €7.1 billion valuation and jumping roughly 90% on debut day. The company processes about €159 billion that year.</p></div>
+          </li>
+          <li class="timeline__item">
+            <button class="timeline__head" aria-expanded="false">
+              <span class="timeline__year">2019</span><span class="timeline__title">Card issuing launches</span><span class="timeline__chevron">+</span>
+            </button>
+            <div class="timeline__panel"><p>Adyen Issuing goes live, letting merchants and platforms create their own branded physical or virtual cards — its first real step from pure payments into embedded finance.</p></div>
+          </li>
+          <li class="timeline__item">
+            <button class="timeline__head" aria-expanded="false">
+              <span class="timeline__year">2023</span><span class="timeline__title">Co-CEO structure</span><span class="timeline__chevron">+</span>
+            </button>
+            <div class="timeline__panel"><p>Ingo Uytdehaage, previously CFO, is appointed co-CEO alongside van der Does — a deliberate move to formalize shared leadership as the company scales.</p></div>
+          </li>
+          <li class="timeline__item">
+            <button class="timeline__head" aria-expanded="false">
+              <span class="timeline__year">2024</span><span class="timeline__title">Crosses €1 trillion</span><span class="timeline__chevron">+</span>
+            </button>
+            <div class="timeline__panel"><p>Full-year processed volume passes the €1 trillion mark for the first time (€1,285.9 billion for the year), with net revenue of roughly €2.0 billion.</p></div>
+          </li>
+          <li class="timeline__item">
+            <button class="timeline__head" aria-expanded="false">
+              <span class="timeline__year">2026</span><span class="timeline__title">Talon.One acquisition</span><span class="timeline__chevron">+</span>
+            </button>
+            <div class="timeline__panel"><p>Adyen agrees to acquire promotions-and-loyalty platform Talon.One for roughly €750 million, pushing further up the funnel into merchant promotions and real-time customer data — well beyond pure payment processing.</p></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 BUSINESS MODEL -->
+  <section class="section" id="model" data-idx="03">
+    <div class="section__head">
+      <span class="section__num">03</span>
+      <h2>The Business Model</h2>
+      <p class="section__kicker">How does it make money — specifically, and who pays?</p>
+    </div>
+    <div class="section__body">
+      <p>Adyen's core structural bet is that it owns the <button class="gterm" data-term="fullstack">full stack<span class="gterm__mark">?</span></button>: it is the gateway, the risk and fraud engine, <em>and</em> a licensed acquiring bank, all on one global codebase — rather than a merchant needing separate vendors for each layer, in each country. Merchants pay Adyen; shoppers never see an Adyen fee directly.</p>
+
+      <div class="tabs" id="modelTabs">
+        <div class="tabs__nav" role="tablist">
+          <button class="tabs__btn is-active" data-tab="digital" role="tab" aria-selected="true">Digital</button>
+          <button class="tabs__btn" data-tab="unified" role="tab" aria-selected="false">Unified Commerce</button>
+          <button class="tabs__btn" data-tab="platforms" role="tab" aria-selected="false">Platforms</button>
+          <button class="tabs__btn" data-tab="other" role="tab" aria-selected="false">Financial Products</button>
+        </div>
+        <div class="tabs__panels">
+          <div class="tabs__panel is-active" data-panel="digital">
+            <p><strong>Who pays:</strong> online merchants. <strong>Revenue:</strong> a small fixed fee plus a percentage of transaction value on every online payment authorized, processed, and settled — reported as "net revenue," after Adyen passes through the <button class="gterm" data-term="interchange">interchange fee<span class="gterm__mark">?</span></button> to the shopper's card-issuing bank and the <button class="gterm" data-term="scheme">scheme fee<span class="gterm__mark">?</span></button> to networks like Visa or Mastercard. This is Adyen's largest segment by volume — think Netflix billing a subscriber, or eBay clearing a checkout.</p>
+          </div>
+          <div class="tabs__panel" data-panel="unified">
+            <p><strong>Who pays:</strong> merchants running both a website and physical stores. <strong>Revenue:</strong> per-transaction fees on in-store card and terminal payments, plus terminal-related revenue — all reconciled against the same merchant's online sales in one dashboard. This is Adyen's fastest-growing segment by point-of-sale volume, powering rollouts like Starbucks' in-store card readers.</p>
+          </div>
+          <div class="tabs__panel" data-panel="platforms">
+            <p><strong>Who pays:</strong> marketplaces and SaaS platforms that embed payments into their own product. <strong>Revenue:</strong> a cut of the payment flows a platform business — like a ride-hailing app paying out drivers — routes through Adyen on its users' behalf. This is where Uber sits: Adyen moves money between rider, driver, and platform behind the scenes.</p>
+          </div>
+          <div class="tabs__panel" data-panel="other">
+            <p><strong>Who pays:</strong> merchants issuing their own branded cards or using banking-as-a-service tools. <strong>Revenue:</strong> card-issuing fees and embedded finance products — a smaller but fast-growing line (issuing volumes rose roughly 8x year-over-year in H2 2025). Adyen also earns modest interest on merchant funds it holds briefly before settlement.</p>
+          </div>
+        </div>
+      </div>
+      <p class="section__punch">Growth is mostly "land and expand": once a large merchant is on the platform, Adyen wins more of that merchant's total payment volume over time — reportedly around 80% of volume growth comes from existing customers, not new logos. Because interchange and scheme fees pass straight through to banks and card networks, what Adyen actually keeps is its <button class="gterm" data-term="takerate">net take rate<span class="gterm__mark">?</span></button> — a slim, and slowly shrinking, sliver of every euro processed.</p>
+    </div>
+  </section>
+
+  <!-- 04 GEOGRAPHY & SCALE -->
+  <section class="section" id="scale" data-idx="04">
+    <div class="section__head">
+      <span class="section__num">04</span>
+      <h2>Geography &amp; Scale</h2>
+      <p class="section__kicker">Where did it start, where did it go, and how big did it get?</p>
+    </div>
+    <div class="section__body">
+      <p><strong>Started:</strong> one office in Amsterdam, 2006. <strong>Went:</strong> outward, methodically — São Paulo, Singapore, San Francisco, London, Tokyo, Mumbai, Dubai, Sydney, and more, until the footprint matched the "process anywhere" pitch. Adyen now operates from offices in <strong>27+ countries</strong> with a global workforce of more than 3,000 people.</p>
+      <p><strong>Went public</strong> on Euronext Amsterdam in June 2018 (ticker <strong>ADYEN</strong>), listing around a €7.1 billion valuation and jumping roughly 90% on its debut day.</p>
+
+      <div class="chart" id="growthChart">
+        <p class="chart__title">Processed volume, by year (€ billions) — click a bar</p>
+        <div class="chart__bars">
+          <div class="chart__bar" data-value="159" data-year="2018" style="--h:0%"><span class="chart__val"></span><span class="chart__yr">2018</span></div>
+          <div class="chart__bar" data-value="516" data-year="2021" style="--h:0%"><span class="chart__val"></span><span class="chart__yr">2021</span></div>
+          <div class="chart__bar" data-value="970" data-year="2023" style="--h:0%"><span class="chart__val"></span><span class="chart__yr">2023</span></div>
+          <div class="chart__bar" data-value="1286" data-year="2024" style="--h:0%"><span class="chart__val"></span><span class="chart__yr">2024</span></div>
+          <div class="chart__bar is-current" data-value="1394" data-year="2025" style="--h:0%"><span class="chart__val"></span><span class="chart__yr">2025</span></div>
+        </div>
+        <p class="chart__caption" id="chartCaption">From €159B in its IPO year to €1,394B in FY2025 — an ~8.8x increase in seven years, sourced from Adyen's own annual reports and shareholder letters.</p>
+      </div>
+
+      <div class="scalegrid">
+        <div class="scalegrid__item"><span class="scalegrid__num" data-count="2364">0</span><span>€M net revenue, FY2025</span></div>
+        <div class="scalegrid__item"><span class="scalegrid__num" data-count="53">0</span><span><button class="gterm" data-term="ebitda">EBITDA margin<span class="gterm__mark">?</span></button>, FY2025</span></div>
+        <div class="scalegrid__item"><span class="scalegrid__num" data-count="3000">0</span><span>+ employees worldwide</span></div>
+        <div class="scalegrid__item"><span class="scalegrid__num" data-count="27">0</span><span>+ countries with offices</span></div>
+      </div>
+
+      <div class="clientfilter" id="clientFilter">
+        <p class="clientfilter__lede">Its client roster reads like a "who's who" of scale-first businesses. Filter by which business-model segment (see 03, above) mainly carries each relationship:</p>
+        <div class="clientfilter__chips">
+          <button class="chip is-active" data-segment="all">All</button>
+          <button class="chip" data-segment="digital">Digital</button>
+          <button class="chip" data-segment="unified">Unified Commerce</button>
+          <button class="chip" data-segment="platforms">Platforms</button>
+          <button class="chip" data-segment="finance">Financial Products</button>
+        </div>
+        <div class="clientfilter__grid" id="clientGrid">
+          <div class="client" data-segment="digital">Netflix</div>
+          <div class="client" data-segment="digital">Spotify</div>
+          <div class="client" data-segment="digital">Meta</div>
+          <div class="client" data-segment="digital">Microsoft</div>
+          <div class="client" data-segment="digital">Booking.com</div>
+          <div class="client" data-segment="digital">Etsy</div>
+          <div class="client" data-segment="platforms">Uber</div>
+          <div class="client" data-segment="platforms">eBay</div>
+          <div class="client" data-segment="unified">H&amp;M</div>
+          <div class="client" data-segment="unified">Starbucks</div>
+        </div>
+        <p class="clientfilter__empty" id="clientEmpty" hidden>No single headline brand to show here — Financial Products (card issuing, embedded finance) mostly runs quietly inside a merchant's existing Platforms or Unified Commerce relationship, rather than being marketed as a standalone client story.</p>
+        <p class="clientfilter__note">Segment tags reflect each brand's most publicly cited use-case with Adyen, not an official Adyen classification.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 STATUS TODAY -->
+  <section class="section" id="status" data-idx="05">
+    <div class="section__head">
+      <span class="section__num">05</span>
+      <h2>Status Today</h2>
+      <p class="section__kicker">Still operating? Acquired? Pivoted? What does that tell us?</p>
+    </div>
+    <div class="section__body">
+      <p><strong>Still independent, still operating, never acquired.</strong> Adyen remains publicly listed on Euronext Amsterdam, with a market capitalization of roughly €29–30 billion as of mid-2026 — down from earlier highs after its share price fell about 15% in February 2026 on softer-than-expected transaction-volume growth and cautious 2026 guidance. The stock sits roughly a third below its 52-week peak.</p>
+      <p>Leadership shifted to a <strong>co-CEO structure</strong> in 2023: founder Pieter van der Does now shares the role with longtime CFO-turned-co-CEO Ingo Uytdehaage. The company continues pushing outward from pure payments into embedded finance and card issuing, and into agentic AI commerce through partnerships with OpenAI, Google, Visa, and Mastercard — plus its 2026 agreement to acquire Talon.One, extending the platform into real-time merchant promotions and loyalty data.</p>
+      <p class="section__punch"><strong>What that tells us:</strong> Adyen matured from a two-founder rebuild of a failed payments stack into one of the few companies that owns its entire payment chain rather than assembling vendors — the very problem it was founded to fix. Its current challenge is almost a mirror of its origin story: after two decades consolidating fragmented rails into one platform, it now faces slowing growth in its core online segment and sharper competition from Stripe and Checkout.com, testing whether "one unified platform" can keep compounding at its earlier pace.</p>
+    </div>
+  </section>
+
+  <!-- 06 QUICK CHECK / QUIZ -->
+  <section class="section" id="quiz" data-idx="06">
+    <div class="section__head">
+      <span class="section__num">06</span>
+      <h2>Quick Check</h2>
+      <p class="section__kicker">Five questions, one per section above — see how much stuck.</p>
+    </div>
+    <div class="quiz" id="quizApp">
+
+      <div class="quiz__q" data-qid="1">
+        <p class="quiz__prompt">1 · What made global payments painful before Adyen?</p>
+        <div class="quiz__opts">
+          <button class="quiz__opt">Card networks like Visa and Mastercard didn't exist yet</button>
+          <button class="quiz__opt" data-correct>Merchants needed a different bank, gateway, and risk system in almost every country</button>
+          <button class="quiz__opt">Shoppers refused to ever pay online</button>
+        </div>
+        <p class="quiz__feedback"></p>
+      </div>
+
+      <div class="quiz__q" data-qid="2">
+        <p class="quiz__prompt">2 · What does the name "Adyen" actually mean?</p>
+        <div class="quiz__opts">
+          <button class="quiz__opt">A founder's family surname</button>
+          <button class="quiz__opt" data-correct>"Start again," from Sranan Tongo</button>
+          <button class="quiz__opt">An acronym for "A Day, Every Nation"</button>
+        </div>
+        <p class="quiz__feedback"></p>
+      </div>
+
+      <div class="quiz__q" data-qid="3">
+        <p class="quiz__prompt">3 · Which of these is NOT one of Adyen's three payments segments?</p>
+        <div class="quiz__opts">
+          <button class="quiz__opt">Digital</button>
+          <button class="quiz__opt">Unified Commerce</button>
+          <button class="quiz__opt" data-correct>Retail Banking</button>
+        </div>
+        <p class="quiz__feedback"></p>
+      </div>
+
+      <div class="quiz__q" data-qid="4">
+        <p class="quiz__prompt">4 · Roughly how much did Adyen's processed volume grow from 2018 to 2025?</p>
+        <div class="quiz__opts">
+          <button class="quiz__opt">About 2x</button>
+          <button class="quiz__opt">About 4x</button>
+          <button class="quiz__opt" data-correct>Nearly 9x (€159B → €1,394B)</button>
+        </div>
+        <p class="quiz__feedback"></p>
+      </div>
+
+      <div class="quiz__q" data-qid="5">
+        <p class="quiz__prompt">5 · What is Adyen's status today?</p>
+        <div class="quiz__opts">
+          <button class="quiz__opt">Acquired by a larger bank</button>
+          <button class="quiz__opt">Shut down after its IPO</button>
+          <button class="quiz__opt" data-correct>Still independent and publicly listed on Euronext Amsterdam</button>
+        </div>
+        <p class="quiz__feedback"></p>
+      </div>
+
+      <div class="quiz__score">Score: <span id="scoreVal">0</span> / 5 <button id="quizReset" type="button">Restart</button></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>Prepared for the Global Fintech Encyclopedia group activity · PGDM Fintech Course.</p>
+    <p class="footer__note">Figures reflect Adyen's own annual reports, shareholder letters, and press releases (FY2018–FY2025, plus Q1 2026 and 2026 disclosures), current as of mid-2026. All figures approximate; verify against investors.adyen.com for the latest numbers.</p>
+  </footer>
+
+</main>
+
+<!-- Shared glossary popover, positioned by JS next to whichever term was clicked -->
+<div class="gpop" id="gpop" hidden>
+  <p class="gpop__text" id="gpopText"></p>
+  <button class="gpop__close" id="gpopClose" aria-label="Close definition">×</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
